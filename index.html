@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirming your Locale account…</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #F7F7F5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px 32px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+    }
+    .logo { font-size: 42px; margin-bottom: 8px; }
+    h1 { font-size: 22px; font-weight: 700; color: #1A1A1A; margin-bottom: 8px; }
+    .subtitle { font-size: 15px; color: #999; margin-bottom: 32px; line-height: 1.5; }
+    .btn {
+      display: block;
+      background: #2D6A4F;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
+    .btn-secondary {
+      display: block;
+      background: transparent;
+      color: #2D6A4F;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 1.5px solid #2D6A4F;
+    }
+    .divider { font-size: 13px; color: #ccc; margin: 20px 0; }
+    .instructions { font-size: 14px; color: #666; line-height: 1.6; text-align: left; margin-top: 24px; padding-top: 24px; border-top: 1px solid #F0F0EE; }
+    .instructions strong { color: #1A1A1A; }
+    #status { font-size: 14px; color: #2D6A4F; margin-bottom: 16px; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🏘️</div>
+    <h1>Welcome to Locale</h1>
+    <p class="subtitle">Tap below to confirm your email and open the app.</p>
+    <p id="status"></p>
+    <a id="open-app" class="btn" href="#">Open Locale</a>
+    <div class="divider">Don't have the app yet?</div>
+    <a class="btn-secondary" href="https://apps.apple.com/app/locale-nashville/id000000000" id="app-store-link">Download on the App Store</a>
+
+    <div class="instructions">
+      <strong>Having trouble?</strong><br /><br />
+      If the app doesn't open automatically:<br />
+      1. Make sure Locale is installed on your device<br />
+      2. Tap "Open Locale" above<br />
+      3. If that doesn't work, open the app manually and sign in — your email is already confirmed
+    </div>
+  </div>
+
+  <script>
+    // Grab the full URL including fragment
+    const fullUrl = window.location.href
+
+    // Build the deep link — pass everything after the relay URL to the app
+    // Supabase confirmation links look like: https://joinlocale.co/confirm#access_token=...
+    // We forward the fragment to the app scheme
+    const hash = window.location.hash // e.g. #access_token=...&type=signup
+    const search = window.location.search // e.g. ?code=...
+
+    let deepLink = 'locale-app:///'
+    if (hash) deepLink += hash
+    else if (search) deepLink += search
+
+    document.getElementById('open-app').href = deepLink
+
+    // Auto-attempt to open the app after a short delay
+    const status = document.getElementById('status')
+    status.textContent = 'Opening Locale…'
+
+    setTimeout(() => {
+      window.location.href = deepLink
+    }, 500)
+
+    // If still on page after 2.5s, the app probably isn't installed
+    setTimeout(() => {
+      status.textContent = "If the app didn't open, tap the button above or download below."
+    }, 2500)
+  </script>
+</body>
+</html>
